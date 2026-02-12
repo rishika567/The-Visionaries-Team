@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary SEO -->
+    <title>BrandCraft | Turn Any Idea Into a Launch-Ready Brand in 60 Seconds</title>
+    <meta name="description"
+        content="BrandCraft is an AI-powered branding platform that generates brand names, taglines, visual identity, and social content instantly from a single idea.">
+
+    <!-- Open Graph (for demo sharing) -->
+    <meta property="og:title" content="BrandCraft – AI Brand Generator">
+    <meta property="og:description" content="Generate a complete brand kit in 60 seconds using AI.">
+    <meta property="og:type" content="website">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Favicon (Optional but impressive for hackathon) -->
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+
+
+
+<body>
+
+    <!-- Navigation Placeholder -->
+    <nav class="navbar">
+        <a href="/" class="logo">BrandCraft</a>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#benefits">Benefits</a>
+        </div>
+        <button class="nav-cta">Get Started</button>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="headline">
+                    Turn Any Idea Into a
+                    <span class="gradient-text">Launch-Ready Brand</span>
+                    in 60 Seconds
+                </h1>
+
+                <p class="subheadline">
+                    BrandCraft uses AI to instantly generate your brand name, tagline,
+                    visual identity, and ready-to-post content — all in one intelligent workflow.
+                </p>
+
+                <div class="cta-group">
+                    <a href="#demo" class="btn btn-primary">Try Live Demo</a>
+                </div>
+
+                <div class="hero-note">
+                    <span>No branding experience required. No design tools needed.</span>
+                </div>
+            </div>
+
+            <div class="hero-image-container">
+                <div class="hero-image-wrapper">
+                    <img src="dashboard_mockup.png" alt="BrandCraft AI Brand Generator Dashboard" class="hero-image">
+                    <div class="glow-effect"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--demo from chatgpt-->
+    <section class="demo" id="demo">
+        <div class="container">
+            <h2 class="section-title text-white">Try BrandCraft Live</h2>
+            <p class="subheadline">Enter any idea and watch a complete brand appear instantly.</p>
+
+            <div class="demo-box">
+                <input type="text" id="ideaInput" placeholder="e.g. Eco-friendly skincare for Gen Z">
+                <button class="btn btn-primary" onclick="generateBrand()">Generate Brand</button>
+
+                <div id="output" class="demo-output"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem" id="problem">
+        <div class="container">
+            <h2 class="section-title">Professional Branding Shouldn't Cost Thousands</h2>
+            <div class="problem-grid">
+                <div class="card">
+                    <div class="icon-box">
+                        <i class="ri-money-dollar-circle-line"></i>
+                    </div>
+                    <h3>Agencies Cost $5K-50K</h3>
+                    <p>Professional branding is out of reach for most startups</p>
+                </div>
+                <div class="card">
+                    <div class="icon-box">
+                        <i class="ri-time-line"></i>
+                    </div>
+                    <h3>Freelancers Take Weeks</h3>
+                    <p>Lack consistency across your brand identity</p>
+                </div>
+                <div class="card">
+                    <div class="icon-box">
+                        <i class="ri-layout-masonry-line"></i>
+                    </div>
+                    <h3>DIY Tools Are Fragmented</h3>
+                    <p>Juggling 10+ different platforms is exhausting</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title text-white">Everything You Need to Build a Brand</h2>
+            <div class="features-grid">
+                <!-- Card 1 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="ri-magic-line"></i>
+                    </div>
+                    <h3>Brand Name Generator</h3>
+                    <p>AI creates unique, memorable names for your business</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="ri-palette-line"></i>
+                    </div>
+                    <h3>Logo & Visual Design</h3>
+                    <p>Automatic logo creation, color palettes, and typography</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="ri-quill-pen-line"></i>
+                    </div>
+                    <h3>Content Creation</h3>
+                    <p>Marketing copy, social posts, and compelling taglines</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="ri-book-read-line"></i>
+                    </div>
+                    <h3>Brand Guidelines</h3>
+                    <p>Consistent voice and visual rules across all content</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="ri-robot-line"></i>
+                    </div>
+                    <h3>AI Brand Assistant</h3>
+                    <p>Chat-based guidance and instant explanations</p>
+                </div>
+                <!-- Card 6 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="ri-emotion-line"></i>
+                    </div>
+                    <h3>Sentiment Analysis</h3>
+                    <p>Track audience perception and improve over time</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title text-white">How It Works</h2>
+            <div class="timeline">
+                <!-- Step 1 -->
+                <div class="timeline-step">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">
+                        <i class="ri-clipboard-line"></i>
+                    </div>
+                    <h3>Input Business Info</h3>
+                    <p>Tell us your industry, target audience, and brand personality</p>
+                </div>
+                <!-- Arrow -->
+                <div class="timeline-arrow">
+                    <i class="ri-arrow-right-line"></i>
+                </div>
+                <!-- Step 2 -->
+                <div class="timeline-step">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">
+                        <i class="ri-sparkling-line"></i>
+                    </div>
+                    <h3>AI Generates Brand</h3>
+                    <p>Multiple AI models create your complete brand identity</p>
+                </div>
+                <!-- Arrow -->
+                <div class="timeline-arrow">
+                    <i class="ri-arrow-right-line"></i>
+                </div>
+                <!-- Step 3 -->
+                <div class="timeline-step">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">
+                        <i class="ri-line-chart-line"></i>
+                    </div>
+                    <h3>Edit & Launch</h3>
+                    <p>Refine your brand and start building immediately</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+
+
+
+    <!-- Tech Stack Section -->
+    <section class="tech-stack" id="tech-stack">
+        <div class="container">
+            <h2 class="section-title text-white">Built on Advanced AI Technology</h2>
+
+            <div class="tech-diagram">
+                <!-- Level 1: UI -->
+                <div class="tech-level">
+                    <div class="tech-box ui-layer">
+                        <i class="ri-macbook-line"></i> User Interface (Web Dashboard)
+                    </div>
+                </div>
+
+                <div class="tech-connector">
+                    <i class="ri-arrow-down-line"></i>
+                </div>
+
+                <!-- Level 2: Memory -->
+                <div class="tech-level">
+                    <div class="tech-box memory-layer">
+                        <i class="ri-database-2-line"></i> Brand Memory Module (Context)
+                    </div>
+                </div>
+
+                <div class="tech-connector">
+                    <i class="ri-arrow-down-line"></i>
+                </div>
+
+                <!-- Level 3: AI Engine -->
+                <div class="tech-level ai-engine">
+                    <div class="tech-box ai-model">
+                        <i class="ri-text"></i> Text AI
+                    </div>
+                    <div class="tech-box ai-model">
+                        <i class="ri-palette-line"></i> Design AI
+                    </div>
+                    <div class="tech-box ai-model">
+                        <i class="ri-bar-chart-box-line"></i> Analysis AI
+                    </div>
+                </div>
+
+                <div class="tech-connector">
+                    <i class="ri-arrow-down-line"></i>
+                </div>
+
+                <!-- Level 4: Loop -->
+                <div class="tech-level">
+                    <div class="tech-box loop-layer">
+                        <i class="ri-refresh-line"></i> Continuous Learning Loop
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-badges">
+                <div class="tech-badge">Cloud-Based</div>
+                <div class="tech-badge">Generative AI</div>
+                <div class="tech-badge">Machine Learning</div>
+                <div class="tech-badge">Sentiment Analysis</div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Who Uses BrandCraft Section -->
+    <section class="target-audience" id="audience">
+        <div class="container">
+            <h2 class="section-title text-white">Who Uses BrandCraft?</h2>
+            <div class="audience-grid">
+                <!-- Startup Founders -->
+                <div class="audience-card">
+                    <div class="audience-icon">
+                        <i class="ri-rocket-line"></i>
+                    </div>
+                    <h3>Startup Founders</h3>
+                    <blockquote class="audience-quote">
+                        "Launched our brand in 2 days instead of 2 months"
+                    </blockquote>
+                    <ul class="audience-benefits">
+                        <li><i class="ri-check-line"></i> Fast MVP branding</li>
+                        <li><i class="ri-check-line"></i> Professional results</li>
+                        <li><i class="ri-check-line"></i> Budget-friendly</li>
+                    </ul>
+                </div>
+
+                <!-- Content Creators -->
+                <div class="audience-card">
+                    <div class="audience-icon">
+                        <i class="ri-camera-lens-line"></i>
+                    </div>
+                    <h3>Content Creators</h3>
+                    <blockquote class="audience-quote">
+                        "Finally have a consistent brand across all platforms"
+                    </blockquote>
+                    <ul class="audience-benefits">
+                        <li><i class="ri-check-line"></i> Social media ready</li>
+                        <li><i class="ri-check-line"></i> Authentic voice</li>
+                        <li><i class="ri-check-line"></i> Grows with you</li>
+                    </ul>
+                </div>
+
+                <!-- Students & New Entrepreneurs -->
+                <!-- Students & New Entrepreneurs -->
+                <div class="audience-card">
+                    <div class="audience-icon">
+                        <i class="ri-book-open-line"></i>
+                    </div>
+                    <h3>Students & New Entrepreneurs</h3>
+                    <blockquote class="audience-quote">
+                        "Professional branding without the professional price tag"
+                    </blockquote>
+                    <ul class="audience-benefits">
+                        <li><i class="ri-check-line"></i> Learn while building</li>
+                        <li><i class="ri-check-line"></i> Launch faster</li>
+                        <li><i class="ri-check-line"></i> Build confidence</li>
+                    </ul>
+                </div>
+
+            </div>
+    </section>
+    <!-- Final CTA Section -->
+    <section class="final-cta">
+        <div class="container">
+            <h2 class="headline">Ready to Generate Your Brand?</h2>
+            <p class="subheadline">Stop overthinking. Start building.</p>
+            <a href="#demo" class="btn btn-primary">Try Live Demo</a>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Left: Logo & Tagline -->
+                <div class="footer-brand">
+                    <div class="logo">BrandCraft</div>
+                    <p class="tagline">Professional Branding Made Simple</p>
+                </div>
+
+                <!-- Center: Links -->
+                <div class="footer-links-center">
+                    <a href="#features">Features</a>
+                    <span class="separator">|</span>
+                    <a href="#how-it-works">How It Works</a>
+                    <span class="separator">|</span>
+                    <a href="#impact">Benefits</a>
+                    <span class="separator">|</span>
+                    <a href="#contact">Contact</a>
+                </div>
+
+                <!-- Right: Social & Hackathon -->
+                <div class="footer-right">
+                    <div class="social-links">
+                        <a href="#" aria-label="Twitter"><i class="ri-twitter-x-line"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="ri-linkedin-fill"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="ri-github-fill"></i></a>
+                    </div>
+                    <p class="hackathon-text">Built for [Your Hackathon Name]</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
