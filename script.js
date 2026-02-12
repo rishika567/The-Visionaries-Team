@@ -140,3 +140,199 @@ const response = await fetch('http://localhost:3000/generate-brand', {
         output.innerHTML = "<p style='color: #ff4444;'>❌ Connection Error. Is node server.js running?</p>";
     }
 }
+// ===============================
+// 1. Sentiment Analysis Logic
+// ===============================
+
+// ===============================
+// 1. Smart Sentiment & Auto-Rebrand
+// ===============================
+
+function analyzeSentiment() {
+    const input = document.getElementById('reviewInput').value.toLowerCase();
+    const resultBox = document.getElementById('sentimentResult');
+
+    if (!input) {
+        alert("Please type a review first!");
+        return;
+    }
+
+    // Show AI Thinking UI
+    resultBox.innerHTML = `
+        <div class="placeholder-text">
+            <i class="ri-loader-4-line" style="animation: spin 1s linear infinite;"></i>
+            <p>Analyzing brand perception...</p>
+        </div>
+    `;
+
+    setTimeout(() => {
+        let score = 0;
+        const positiveWords = ['love', 'clean', 'modern', 'good', 'best', 'cool'];
+        const negativeWords = ['bad', 'ugly', 'boring', 'cheap', 'old', 'hate', 'cluttered', 'slow'];
+
+        positiveWords.forEach(word => { if(input.includes(word)) score += 1; });
+        negativeWords.forEach(word => { if(input.includes(word)) score -= 1; });
+
+        // UI Variables
+        let sentiment = 'Neutral';
+        let colorClass = 'neutral';
+        let emoji = '😐';
+        let extraAction = '';
+
+        if (score > 0) {
+            sentiment = 'Positive';
+            colorClass = 'positive';
+            emoji = '😍';
+            extraAction = `<p style="color: #4ade80; margin-top:10px;">✨ No changes needed. Audience is happy!</p>`;
+        } else if (score < 0) {
+            sentiment = 'Negative';
+            colorClass = 'negative';
+            emoji = '🚨';
+            // TRIGGER THE REBRAND ACTION
+            extraAction = `
+                <div class="ai-working-overlay">
+                    <i class="ri-magic-line"></i>
+                    <span>Negative Feedback Detected. Auto-improving Brand...</span>
+                </div>
+            `;
+            // Call the function to actually change the logo
+            triggerAutoRebrand();
+        }
+
+        // Render Result
+        resultBox.innerHTML = `
+            <div class="analysis-result">
+                <span class="emoji-score">${emoji}</span>
+                <div class="sentiment-label ${colorClass}">${sentiment}</div>
+                <div class="confidence-bar">
+                    <div class="confidence-fill bg-${colorClass}" style="width: ${score < 0 ? '95%' : '80%'}"></div>
+                </div>
+                ${extraAction}
+            </div>
+        `;
+    }, 1500);
+}
+
+// ===============================
+// 2. The Auto-Rebrand Logic
+// ===============================
+
+function triggerAutoRebrand() {
+    console.log("Auto-rebranding initiated...");
+    
+    // 1. Find the "Output" div where the brand lives
+    const outputDiv = document.getElementById('output');
+    
+    // Check if a brand exists first
+    if (!outputDiv || outputDiv.innerHTML.trim() === "") {
+        alert("Please 'Generate Brand' at the top first so I have something to fix!");
+        return;
+    }
+
+    setTimeout(() => {
+        // 2. Target the Logo Image inside the output
+        const brandLogo = outputDiv.querySelector('img'); 
+        // 3. Target the Main Card
+        const brandCard = outputDiv.querySelector('div');
+
+        if (brandCard) {
+            // Add flash animation
+            brandCard.classList.add('brand-update-effect');
+            
+            // Remove animation class after it plays so we can play it again later
+            setTimeout(() => brandCard.classList.remove('brand-update-effect'), 1000);
+        }
+
+        if (brandLogo) {
+            // 4. CHANGE THE LOGO (Simulating AI generation of a "Better" logo)
+            // We switch from the previous logo to a "Minimalist/Premium" one
+            // Using a placeholder service to generate a text-based logo on the fly
+            const randomColor = "0f172a"; // Dark Slate
+            brandLogo.src = `https://placehold.co/150x150/${randomColor}/FFF?text=Premium+Ver`;
+            
+            // Optional: Change the name color to show update
+            const brandTitle = outputDiv.querySelector('h2');
+            if(brandTitle) {
+                brandTitle.innerText += " (v2.0)";
+                brandTitle.style.color = "#4ade80"; // Turn text green
+            }
+        }
+        
+        // 5. Notify the chatbot
+        const chatMsgs = document.getElementById('chatMessages');
+        if(chatMsgs) {
+            chatMsgs.innerHTML += `
+                <div class="message bot-message" style="border: 1px solid #4ade80;">
+                    <strong>System Update:</strong> I detected negative sentiment. I've automatically updated the logo to a more modern, minimal style.
+                </div>
+            `;
+            chatMsgs.scrollTop = chatMsgs.scrollHeight;
+        }
+
+    }, 2000); // Wait 2 seconds after analysis to show the "Fix"
+}
+
+// ===============================
+// 2. Chatbot Logic
+// ===============================
+
+function toggleChat() {
+    const chatWindow = document.getElementById('chatWindow');
+    chatWindow.classList.toggle('active');
+}
+
+function handleChatKey(event) {
+    if (event.key === 'Enter') {
+        sendMessage();
+    }
+}
+
+function sendMessage() {
+    const inputField = document.getElementById('chatInput');
+    const messageContainer = document.getElementById('chatMessages');
+    const text = inputField.value.trim();
+
+    if (!text) return;
+
+    // 1. Add User Message
+    addMessage(text, 'user-message');
+    inputField.value = '';
+
+    // 2. Simulate AI Typing
+    const loadingId = 'loading-' + Date.now();
+    setTimeout(() => {
+        messageContainer.innerHTML += `
+            <div class="message bot-message" id="${loadingId}">
+                <i class="ri-more-fill"></i>
+            </div>
+        `;
+        messageContainer.scrollTop = messageContainer.scrollHeight;
+    }, 300);
+
+    // 3. Generate AI Response (Simulated)
+    setTimeout(() => {
+        // Remove loading dots
+        const loadingBubble = document.getElementById(loadingId);
+        if(loadingBubble) loadingBubble.remove();
+
+        let botResponse = "That's an interesting branding question! Our AI suggests focusing on consistency across platforms.";
+        
+        // Simple heuristic responses
+        const lowerText = text.toLowerCase();
+        if (lowerText.includes('logo')) botResponse = "For logos, keep it simple. scalable, and memorable. 70% of successful tech brands use blue or black.";
+        if (lowerText.includes('color')) botResponse = "Blue represents trust, Red represents excitement, and Green represents growth. What vibe are you going for?";
+        if (lowerText.includes('name')) botResponse = "A good brand name should be easy to spell, 2-3 syllables, and available as a .com domain.";
+        if (lowerText.includes('price') || lowerText.includes('cost')) botResponse = "BrandCraft is free to try! Premium features start at just $9/month.";
+
+        addMessage(botResponse, 'bot-message');
+    }, 1500);
+}
+
+function addMessage(text, className) {
+    const messageContainer = document.getElementById('chatMessages');
+    const div = document.createElement('div');
+    div.className = `message ${className}`;
+    div.innerText = text;
+    messageContainer.appendChild(div);
+    messageContainer.scrollTop = messageContainer.scrollHeight;
+}

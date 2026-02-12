@@ -358,6 +358,56 @@
         </div>
     </section>
 
+    <!-- Sentiment Analysis Section -->
+    <section class="sentiment-section" id="sentiment">
+        <div class="container">
+            <h2 class="section-title text-white">AI Sentiment Analysis</h2>
+            <p class="subheadline">See how our AI interprets audience feedback in real-time.</p>
+
+            <div class="sentiment-grid">
+                <!-- Input Side -->
+                <div class="sentiment-box input-box">
+                    <h3>Leave a Review</h3>
+                    <textarea id="reviewInput" placeholder="Type a review here (e.g., 'I love the color palette, but the font is too small')..."></textarea>
+                    <button class="btn btn-primary" onclick="analyzeSentiment()">Analyze Sentiment</button>
+                </div>
+
+                <!-- Output Side -->
+                <div class="sentiment-box output-box" id="sentimentResult">
+                    <div class="placeholder-text">
+                        <i class="ri-pulse-line"></i>
+                        <p>AI is waiting for input...</p>
+                    </div>
+                    <!-- Results will appear here via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot Widget (Floating) -->
+    <div class="chatbot-widget">
+        <button class="chat-toggle-btn" onclick="toggleChat()">
+            <i class="ri-robot-2-line"></i>
+        </button>
+        
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <div class="chat-title">
+                    <i class="ri-robot-line"></i> BrandBot AI
+                </div>
+                <button class="close-chat" onclick="toggleChat()"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    Hi! I'm your AI Brand Assistant. Ask me anything about logos, color psychology, or slogans!
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Ask a branding question..." onkeypress="handleChatKey(event)">
+                <button onclick="sendMessage()"><i class="ri-send-plane-fill"></i></button>
+            </div>
+        </div>
+    </div>
 
     <!-- Footer -->
     <footer class="footer">

@@ -1420,3 +1420,233 @@ body::before {
 @media (max-width: 600px) {
     .brand-grid { grid-template-columns: 1fr; }
 }
+/* ===============================
+   Sentiment Analysis Section
+   =============================== */
+.sentiment-section {
+    background: #020617;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.sentiment-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+    .sentiment-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.sentiment-box {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 2rem;
+    border-radius: 16px;
+    height: 100%;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sentiment-box h3 {
+    color: var(--white);
+    margin-bottom: 1rem;
+}
+
+.sentiment-box textarea {
+    width: 100%;
+    flex-grow: 1;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 1rem;
+    color: var(--white);
+    resize: none;
+    margin-bottom: 1rem;
+    font-family: var(--font-family);
+}
+
+.sentiment-box textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* Sentiment Result Styling */
+.placeholder-text {
+    text-align: center;
+    color: var(--text-muted);
+    margin: auto;
+}
+.placeholder-text i { font-size: 3rem; margin-bottom: 10px; display: block; }
+
+.analysis-result {
+    text-align: center;
+    animation: fadeIn 0.5s ease;
+    margin: auto;
+    width: 100%;
+}
+
+.emoji-score { font-size: 4rem; margin-bottom: 1rem; display: block; }
+.sentiment-label { font-size: 1.5rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; }
+.confidence-bar {
+    height: 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    margin-top: 15px;
+    overflow: hidden;
+    position: relative;
+}
+.confidence-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1s ease;
+}
+
+/* Colors for sentiment */
+.positive { color: #4ade80; } /* Green */
+.neutral { color: #facc15; }  /* Yellow */
+.negative { color: #f87171; } /* Red */
+.bg-positive { background: #4ade80; }
+.bg-neutral { background: #facc15; }
+.bg-negative { background: #f87171; }
+
+/* ===============================
+   Chatbot Widget
+   =============================== */
+.chatbot-widget {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+}
+
+.chat-toggle-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+    transition: transform 0.3s;
+}
+
+.chat-toggle-btn:hover { transform: scale(1.1); }
+
+.chat-window {
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    width: 350px;
+    height: 500px;
+    background: #0f172a; /* Dark bg */
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform-origin: bottom right;
+    transform: scale(0);
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none; /* prevent clicks when hidden */
+}
+
+.chat-window.active {
+    transform: scale(1);
+    opacity: 1;
+    pointer-events: all;
+}
+
+.chat-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    font-weight: 600;
+}
+
+.chat-messages {
+    flex-grow: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.message {
+    padding: 10px 15px;
+    border-radius: 12px;
+    max-width: 80%;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.bot-message {
+    background: rgba(255,255,255,0.1);
+    color: #e2e8f0;
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+}
+
+.user-message {
+    background: var(--primary-color);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+}
+
+.chat-input-area {
+    padding: 15px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input-area input {
+    flex-grow: 1;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 10px;
+    border-radius: 8px;
+    color: white;
+}
+.chat-input-area input:focus { outline: none; border-color: var(--primary-color); }
+
+.chat-input-area button {
+    background: transparent;
+    border: none;
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+/* Add to the bottom of styles.css */
+
+/* Rebranding Flash Effect */
+@keyframes flashUpdate {
+    0% { opacity: 1; filter: brightness(1); }
+    50% { opacity: 0.5; filter: brightness(2) blur(2px); }
+    100% { opacity: 1; filter: brightness(1); }
+}
+
+.brand-update-effect {
+    animation: flashUpdate 0.8s ease-in-out;
+    border: 2px solid #4ade80 !important; /* Green border showing success */
+}
+
+.ai-working-overlay {
+    color: #facc15;
+    font-weight: bold;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
